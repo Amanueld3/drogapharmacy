@@ -1,0 +1,19 @@
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home/drogapharmacycom/drogapharmacy.drogapharmacy.com"
+PassengerBaseURI "/"
+PassengerNodejs "/home/drogapharmacycom/nodevenv/drogapharmacy.drogapharmacy.com/20/bin/node"
+PassengerAppType node
+PassengerStartupFile index.js
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
+# DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION BEGIN
+<IfModule Litespeed>
+SetEnv DATABASE_URL mysql://drogapharmacycom_pharmacy:Fa]iX5-!q-}b@drogapharmacy.com:3306/drogapharmacycom_pharmacy
+SetEnv ODOO_DB afomsoft-technologies-droga-production-6743469
+SetEnv ODOO_PASSWORD  e0891787f37821c117e12e4205b0b8cfc2843c78
+SetEnv ODOO_URL https://drogaerp.odoo.com
+SetEnv ODOO_USERNAME droga_consulting@droga.com
+SetEnv REDIRECT_URL https://drogapharmacy.com
+SetEnv VERIFICATION_URL https://drogapharmacy.drogapharmacy.com/api/customer/verify
+SetEnv ALLOWED_ORIGIN *
+</IfModule>
+# DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION END

@@ -1,0 +1,57 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    container_name: app
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-mysql://root:password@mysql:3306/express_mysql_db}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mysql", "-h", "mysql", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}", "-e", "SELECT 1"]
+      interval: 30s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - ./files:/usr/src/app/files
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: express_mysql_db
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    networks:
+      - backend
+    volumes:
+      - mysql-data:/var/lib/mysql
+    restart: always
+
+  prisma:
+    image: node:16
+    container_name: prisma
+    working_dir: /app
+    command: npx prisma migrate reset --force
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-mysql://root:password@mysql:3306/express_mysql_db}
+    depends_on:
+      - mysql
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  mysql-data:

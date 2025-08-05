@@ -1,0 +1,25 @@
+const QRCode = require('qrcode');
+
+// Define the data you want to encode
+const data = 'https://drogapharmacy.drogapharmacy.com';
+const generateQRCode = async (req, res) => {
+    try {
+      const { data } = req.body;
+
+      if (!data) {
+        return res.status(400).json({ error: 'Data is required' });
+      }
+      // Generate a QR code and output it as a PNG image
+      
+      QRCode.toFile('qrcode.png', data, function (err) {
+        if (err) throw err;
+        console.log('QR code saved as qrcode.png');
+        res.status(200).send('QR code saved as qrcode.png');
+      });
+    }
+    catch (error) {
+      res.status(500).send(error.message);
+    }
+  };
+  
+  module.exports = { generateQRCode };
